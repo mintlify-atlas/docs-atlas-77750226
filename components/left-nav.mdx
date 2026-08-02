@@ -1,7 +1,7 @@
 ---
-title: "LeftNav: Persistent Y2K Navigation Sidebar"
+title: "LeftNav: Persistent Y2K Portfolio Navigation Sidebar"
 sidebarTitle: "LeftNav"
-description: "LeftNav renders the persistent left-column navigation for Y2K Webring, using React Router NavLink with marching-ants active state and rotating icon animations."
+description: "LeftNav renders the persistent left-column nav sidebar for Y2K Webring with marching-ants active styling and Framer Motion icon spin."
 ---
 
 LeftNav is the persistent navigation sidebar that links all seven pages of the portfolio. It uses React Router's `NavLink` for active-state detection and Framer Motion for icon animations — spinning the active route's icon in a continuous 360° loop to reinforce the Y2K aesthetic.
@@ -49,7 +49,7 @@ transition={{
 }}
 ```
 
-Inactive route icons render statically with no animation applied.
+Inactive route icons animate to `rotate: 0` — returning to their resting position if the route was previously active.
 
 ## Customizing Nav Items
 
@@ -66,6 +66,10 @@ Navigation entries are defined in the internal `Pd` array inside `LeftNav.js`. T
 <Note>
   The `label` value is rendered verbatim as the link text, so underscores and dots are intentional — they are part of the Y2K filename aesthetic (e.g. `Archive.log`, `Home.exe`).
 </Note>
+
+## Container
+
+The outer `<nav>` element uses `w-full lg:w-64 shrink-0 flex flex-col gap-4` — full-width below the `lg` breakpoint and a fixed `64` unit column on large screens. The inner panel applies `border-chunky-magenta bg-y2k-black/80 p-4` to give the navigation its bordered, semi-transparent look.
 
 ## No Props
 

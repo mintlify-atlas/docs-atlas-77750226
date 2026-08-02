@@ -1,7 +1,7 @@
 ---
-title: "Hash-Based Routing in Y2K Webring"
+title: "Hash-Based Routing and Page Transitions in Y2K Webring"
 sidebarTitle: "Routing"
-description: "How Y2K Webring uses React Router v6 with hash-based URLs for static hosting compatibility, including route definitions and the page transition bar."
+description: "How Y2K Webring uses React Router v6 HashRouter for zero-config static hosting, with the seven route definitions and the Framer Motion transition bar."
 ---
 
 Y2K Webring uses **hash-based routing** so the entire site can be served from any static file host without server configuration. Every URL takes the form `/pages/About.html#/about` — the part after `#` is interpreted by React Router in the browser, while the server only ever sees the path before it. This means no `.htaccess` rules, no Nginx `try_files`, and no Netlify `_redirects` file is required.
@@ -42,7 +42,7 @@ Each pre-rendered HTML file contains an inline `<script>` block that executes **
 })();
 ```
 
-For example, if a visitor navigates directly to `/pages/About.html`, the script detects the missing hash and calls `window.location.replace("/pages/About.html#/about")` before React mounts. Each HTML file sets a `window.__STATIC_PAGE_ROUTE__` variable (e.g. `"/about"`) so the script can append the correct route-specific hash for that page.
+For example, in `pages/About.html` the script contains a hardcoded `"#/about"` target, so a visitor who navigates directly to `/pages/About.html` is immediately redirected to `/pages/About.html#/about` before React mounts. Each HTML file also sets a `window.__STATIC_PAGE_ROUTE__` variable (e.g. `"/about"`) as a metadata hint for the app, while the actual redirect target is baked in as a literal string in each file's inline script.
 
 <Info>
   `window.location.replace()` is used instead of `window.location.href =` so the redirect does not add an extra entry to the browser's history stack. The visitor's Back button still takes them where they expect.
@@ -115,10 +115,10 @@ const PageTransitionBar = ({ children }) => {
     ```
   </Step>
   <Step title="Create the page component">
-    Add a new file under `components/pages/` (e.g. `components/pages/Credits.jsx`). Wrap your content in `AppLayout` if you are rendering it outside the existing router setup, otherwise just export the page body — the router handles the shell.
+    In the source project, add a new file for your page's React component (e.g. `Credits.jsx`). Export only the page body — `AppLayout` is applied by the router, not by individual page components.
   </Step>
   <Step title="Register the route in the React Router config">
-    In the main router configuration (in `assets/main.js` or wherever `createHashRouter` / `<HashRouter>` is configured), add a `<Route>` entry that maps your new path to the new page component:
+    In your source project's router configuration (wherever `<HashRouter>` and the `<Routes>` tree are defined), add a `<Route>` entry that maps your new path to your new page component:
 
     ```jsx
     <Route path="/credits" element={<CreditsPage />} />

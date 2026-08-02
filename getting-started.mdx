@@ -1,18 +1,21 @@
 ---
-title: "Get Started with Y2K Webring in Minutes"
+title: "Clone and Run Y2K Webring as a Static Portfolio Site"
 sidebarTitle: "Quickstart"
-description: "Clone the Y2K Webring repo, install dependencies, run the dev server, and personalize your portfolio content in under five minutes."
+description: "Clone the pre-built Y2K Webring repo, serve it locally with any static file server, personalize portfolioData.js, and deploy to any static host."
 ---
 
-This guide walks you through cloning Y2K Webring, running it locally, and making it your own. By the end you will have a fully functional neon-aesthetic developer portfolio running on your machine and ready to deploy as a static site to any hosting provider.
+This guide walks you through cloning Y2K Webring, serving it locally, and making it your own. The repository ships as a **pre-built static site** — the compiled JS/CSS bundles and pre-rendered HTML files are already present, so you can open it in a browser immediately after cloning without running a build step.
+
+<Note>
+  The published repository contains compiled output only (no `package.json`). If you want to modify component source files and rebuild, you will need to set up your own Vite + React project using the compiled files as a reference, then run the standard Vite build commands described at the end of this page.
+</Note>
 
 ## Prerequisites
 
 Before you begin, make sure you have the following installed:
 
-- **Node.js 18 or later** — Vite and the React 18 JSX transform require Node 18+.
-- **A package manager** — npm (bundled with Node), yarn, or pnpm.
 - **Git** — to clone the repository.
+- **A static file server** — any tool that can serve a folder of HTML/JS/CSS files locally (for example, the `serve` npm package, Python's `http.server`, or VS Code's Live Server extension).
 
 ## Installation
 
@@ -25,6 +28,36 @@ Before you begin, make sure you have the following installed:
     ```
   </Step>
 
+  <Step title="Serve the static output">
+    Open the pre-built site with any local static file server. For example, using the `serve` package:
+
+    ```bash
+    npx serve .
+    ```
+
+    Or using Python's built-in HTTP server:
+
+    ```bash
+    python3 -m http.server 5173
+    ```
+
+    Then open [http://localhost:5173](http://localhost:5173) in your browser. Because the router uses hash-based URLs, all navigation works without any server configuration.
+  </Step>
+
+  <Step title="Personalize content">
+    Edit `data/portfolioData.js` to replace the sample data with your own projects, skills, writing, and contact links. This is the only file you need to change for a fully personalized portfolio. See [Customize Data](/data/portfolio-data) for the full schema.
+  </Step>
+
+  <Step title="Deploy">
+    Upload the repository contents (as-is, after editing `portfolioData.js`) to any static file host. No build step is needed because the bundles are already compiled. See the [Deploying](#deploying) section below for host-specific instructions.
+  </Step>
+</Steps>
+
+## If You Are Building from Source
+
+If you have a copy of the original Vite source project (with `package.json` present), the standard development workflow applies:
+
+<Steps>
   <Step title="Install dependencies">
     Install the project dependencies using your preferred package manager:
 
@@ -203,11 +236,11 @@ export { caseStudies as C, guestbook as G, projects as P, devInfo as S, writingP
 
 Y2K Webring uses **hash-based routing** (`HashRouter`). Every URL takes the form `https://your-domain.com/#/projects`, so the server always serves `index.html` regardless of the path — no server-side rewrite rules or `_redirects` files are needed. This makes it compatible with any static file host.
 
-After running `npm run build`, upload the contents of `dist/` to your host of choice:
+Because the repository ships as pre-compiled output, you can deploy the repository root directly — no build step is required. Upload the repo contents to your host of choice:
 
-- **GitHub Pages** — push `dist/` to a `gh-pages` branch or configure the Pages build action to use the `dist` directory.
-- **Netlify** — drag-and-drop the `dist/` folder in the Netlify UI, or connect your repo and set the publish directory to `dist`.
-- **Vercel** — import the repo; Vercel will auto-detect Vite and set the output directory to `dist` automatically.
+- **GitHub Pages** — push the repository to GitHub and configure Pages to serve from the repository root (or the `main` branch). The `index.html` entry point and all pre-compiled assets will be served as-is.
+- **Netlify** — drag-and-drop the repository folder in the Netlify UI, or connect the repo and leave the build command blank with the publish directory set to `.` (the root).
+- **Vercel** — import the repo and set the framework to "Other" (not Vite, since there is no `package.json`). Set the output directory to `.` so Vercel serves the repo root directly.
 
 <Note>
   For the full `portfolioData.js` content schema — including all field types, optional properties, and the `dataSource` enum used on project cards — see [Customize Data](/data/portfolio-data).

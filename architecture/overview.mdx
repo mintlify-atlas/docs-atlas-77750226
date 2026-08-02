@@ -1,7 +1,7 @@
 ---
-title: "Y2K Webring Architecture and Component Model"
+title: "Y2K Webring Architecture: Layout, Build, and Hosting"
 sidebarTitle: "Overview"
-description: "How Y2K Webring is structured: the three-column layout, Vite build pipeline, static HTML pre-rendering, and where each concern lives in the codebase."
+description: "How Y2K Webring is structured: the three-column AppLayout, Vite-compiled static bundles, pre-rendered HTML per route, and hash-based static hosting."
 ---
 
 Y2K Webring is a single-page React 18 application built with Vite. Rather than relying on server-side rendering or a backend, it ships a set of **pre-rendered static HTML files** — one per route — each of which boots the same React bundle and immediately hydrates the correct page. Navigation is powered by **hash-based routing** (`window.location.hash`), which means the entire site can be deployed to any static file host (GitHub Pages, Netlify, S3) with zero server configuration.
@@ -12,7 +12,7 @@ Y2K Webring is a single-page React 18 application built with Vite. Rather than r
 
 Every page is wrapped by the `AppLayout` component (`components/layout/AppLayout.js`). It renders a responsive three-column flex container that holds all persistent UI:
 
-```
+```text
 ┌──────────────────────────────────────────────────────┐
 │               max-w-7xl  (p-4 md:p-8)                │
 │  ┌──────────┐  ┌──────────────────┐  ┌────────────┐  │
@@ -63,14 +63,15 @@ Vite bundles the project into two primary output artefacts:
 
 Pre-rendered HTML files are emitted for every route:
 
-```
-index.html          →  /        (Home)
-pages/About.html    →  /about
-pages/Projects.html →  /projects
-pages/Skills.html   →  /skills
-pages/Writing.html  →  /writing
-pages/CaseStudies.html → /case-studies
-pages/Contact.html  →  /contact
+```text
+index.html               →  /            (Home)
+pages/About.html         →  /about
+pages/Projects.html      →  /projects
+pages/Skills.html        →  /skills
+pages/Writing.html       →  /writing
+pages/WritingPost.html   →  /writing-post
+pages/CaseStudies.html   →  /case-studies
+pages/Contact.html       →  /contact
 ```
 
 Each HTML file pre-loads all required ES modules with `<link rel="modulepreload">` so the browser can fetch them in parallel before executing the bundle:
@@ -81,12 +82,20 @@ Each HTML file pre-loads all required ES modules with `<link rel="modulepreload"
 <link rel="modulepreload" crossorigin href="./useScreenInit.js">
 <link rel="modulepreload" crossorigin href="./assets/jsx-runtime.js">
 <link rel="modulepreload" crossorigin href="./assets/index.js">
+<link rel="modulepreload" crossorigin href="./assets/createLucideIcon.js">
+<link rel="modulepreload" crossorigin href="./assets/book-open.js">
+<link rel="modulepreload" crossorigin href="./assets/proxy.js">
 <link rel="modulepreload" crossorigin href="./components/layout/LeftNav.js">
 <link rel="modulepreload" crossorigin href="./data/portfolioData.js">
 <link rel="modulepreload" crossorigin href="./components/layout/RightWebring.js">
+<link rel="modulepreload" crossorigin href="./assets/index2.js">
 <link rel="modulepreload" crossorigin href="./components/layout/PageTransitionBar.js">
+<link rel="modulepreload" crossorigin href="./components/y2k/SparkleTrail.js">
 <link rel="modulepreload" crossorigin href="./components/layout/AppLayout.js">
-<!-- ...additional component modules -->
+<link rel="modulepreload" crossorigin href="./components/y2k/BorderedPanel.js">
+<link rel="modulepreload" crossorigin href="./components/y2k/StatusWidget.js">
+<link rel="modulepreload" crossorigin href="./components/y2k/ChunkyButton.js">
+<link rel="modulepreload" crossorigin href="./components/y2k/PillTag.js">
 <link rel="stylesheet" crossorigin href="./assets/main.css">
 ```
 

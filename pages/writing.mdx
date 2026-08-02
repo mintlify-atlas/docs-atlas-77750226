@@ -1,12 +1,12 @@
 ---
-title: "Writing Page: Dev Blog Archive and Post Viewer"
+title: "Writing: Dev Blog Archive, Posts, and Drop-Cap View"
 sidebarTitle: "Writing"
-description: "The Writing page lists blog post excerpts from portfolioData.writingPosts with date, tags, and excerpt — clicking a post opens the full content in WritingPost view."
+description: "Lists portfolioData.writingPosts with title, date, and tags per post; opens full WritingPost detail with drop-cap first-letter styling defined in main.css."
 ---
 
-The Writing section spans two routes: the archive listing at `/writing` and the detail view at `/writing-post`. Both are sourced from `portfolioData.writingPosts` (`W` export).
+The Writing section spans two routes: the archive listing at `/#/writing` and the detail view at `/#/writing-post`. Both are sourced from `portfolioData.writingPosts` (`W` export).
 
-## Archive listing (`/writing`)
+## Archive listing (`/#/writing`)
 
 Each post is rendered as a `BorderedPanel` row showing:
 
@@ -15,7 +15,7 @@ Each post is rendered as a `BorderedPanel` row showing:
 - **Tags** — rendered as `PillTag` badges (e.g. `Design`, `Reflection`)
 - **Excerpt** — one-sentence teaser
 
-## WritingPost detail view (`/writing-post`)
+## WritingPost detail view (`/#/writing-post`)
 
 When a post is selected, the full `content` string is rendered. The first letter of the content receives a drop-cap CSS class for typographic emphasis, evoking an old editorial style.
 

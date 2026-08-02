@@ -4,7 +4,7 @@ sidebarTitle: "Projects"
 description: "The Projects page lists portfolio projects from portfolioData with their tech stack, status badge (shipped, in-progress, haunted), demo and source links."
 ---
 
-The Projects page (`/projects`) renders a card grid sourced from `portfolioData.projects` (`P` export). Each project gets its own `BorderedPanel` card displaying the stack, a status badge, description, and action links.
+The Projects page (`/#/projects`) renders a card grid sourced from `portfolioData.projects` (`P` export). Each project gets its own `BorderedPanel` card displaying the stack, a status badge, description, and action links.
 
 ## Project schema
 
@@ -45,11 +45,11 @@ The `dataSource` field signals what kind of data the project is running against 
   </Card>
   <Card title="Neon_Bazaar" icon="store">
     Stack: Next.js, Stripe, Tailwind · **✦ in-progress** · `dataSource: mocked`
-    — An e-commerce platform for digital artifacts. Currently integrating the payment gateway.
+    — An e-commerce platform for digital artifacts.
   </Card>
   <Card title="Legacy_System_04" icon="ghost">
     Stack: PHP, jQuery, MySQL · **✦ haunted** · `dataSource: sample`
-    — An old client project that refuses to die. Maintained out of fear.
+    — An old client project that refuses to die.
   </Card>
 </CardGroup>
 

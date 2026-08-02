@@ -1,17 +1,17 @@
 ---
-title: "RightWebring: Social Links and Guestbook Sidebar"
+title: "RightWebring: Home-Only Social Links and Guestbook Count"
 sidebarTitle: "RightWebring"
 description: "RightWebring is the Home-only right-column sidebar that renders social profile links from portfolioData and displays the total guestbook entry count."
 ---
 
-RightWebring is a decorative sidebar that appears exclusively on the Home page. It displays social links and a guestbook counter sourced directly from `portfolioData.devInfo` — no props required. The component is conditionally mounted by `AppLayout` whenever `pathname === '/'`.
+RightWebring is a decorative sidebar that appears exclusively on the Home page. It displays social links and a guestbook counter sourced directly from the `portfolioData` named export `S` — no props required. The component is conditionally mounted by `AppLayout` whenever `pathname === '/'`.
 
 ## Data Sources
 
-RightWebring reads two fields from the `portfolioData` module's default export (`S`):
+RightWebring reads two fields from the `portfolioData` module's named export `S`:
 
-- **`devInfo.socials`** — an array of `{ name, url, icon }` objects rendered as cyan-bordered link buttons. Each button displays the icon alongside the social network name.
-- **`devInfo.guestbookCount`** — a numeric count displayed in a lime-bordered counter panel beneath the social links.
+- **`S.socials`** — an array of `{ name, url, icon }` objects rendered as cyan-bordered link buttons. Each button displays the icon alongside the social network name.
+- **`S.guestbookCount`** — a numeric count displayed in a lime-bordered counter panel beneath the social links.
 
 The sidebar renders as an `<aside>` with class `w-full lg:w-48 shrink-0 flex flex-col gap-4`, giving it a fixed `48` unit width on large screens while stacking full-width on smaller viewports.
 
@@ -19,12 +19,12 @@ The sidebar renders as an `<aside>` with class `w-full lg:w-48 shrink-0 flex fle
 
 The `icon` string in each socials entry maps to a lucide-react component through a local lookup table inside `RightWebring.js`:
 
-| `icon` value | Component used |
-|--------------|----------------|
-| `"github"` | `GitHubIcon` |
-| `"linkedin"` | `LinkedinIcon` |
-| `"mail"` | `MailIcon` |
-| `"rss"` | `RssIcon` |
+| `icon` value | lucide-react icon |
+|--------------|-------------------|
+| `"github"` | `github` (GitHub) |
+| `"linkedin"` | `linkedin` (LinkedIn) |
+| `"mail"` | `mail` (Mail) |
+| `"rss"` | `rss` (Rss) |
 
 If an icon string does not match any key in the map, no icon is rendered — only the name text appears.
 

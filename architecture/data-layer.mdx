@@ -1,7 +1,7 @@
 ---
-title: "Data Layer and Content Model in Y2K Webring"
+title: "Y2K Webring Data Layer: portfolioData.js Schema Guide"
 sidebarTitle: "Data Layer"
-description: "All portfolio content in Y2K Webring is driven by a single portfolioData.js file that exports six named objects covering profile info, projects, skills, writing, case studies, and guestbook entries."
+description: "All portfolio content lives in portfolioData.js, which exports six objects: devInfo, projects, skills, writingPosts, caseStudies, and guestbook entries."
 ---
 
 Y2K Webring uses a single source-of-truth JavaScript module — `data/portfolioData.js` — for all dynamic content. There is no CMS, no API, and no database. Every page component imports directly from this one file. To update the portfolio, you edit the JS object and redeploy. All pages stay in sync automatically because they all read from the same source.
@@ -22,9 +22,14 @@ The file exports six named constants. In the minified build the names are shorte
 | `G` | `guestbook` | Contact / Guestbook page |
 
 ```js
-// data/portfolioData.js — named exports
-export { S as devInfo, P as projects, a as skills, W as writingPosts, C as caseStudies, G as guestbook };
-// In the minified bundle these appear as:
+// data/portfolioData.js — named exports (minified bundle)
+// Each internal variable is exported under a short alias:
+//   devInfo      → exported as  S
+//   projects     → exported as  P
+//   skills       → exported as  a  (used directly, no alias)
+//   writingPosts → exported as  W
+//   caseStudies  → exported as  C
+//   guestbook    → exported as  G
 export { n as C, i as G, t as P, e as S, o as W, a };
 ```
 

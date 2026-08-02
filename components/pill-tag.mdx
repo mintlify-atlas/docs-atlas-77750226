@@ -76,7 +76,9 @@ The Skills page iterates over `portfolioData`'s skill categories object, renderi
 
 ```jsx
 import { PillTag } from '../components/y2k/PillTag';
-import { skillCategories } from '../data/portfolioData';
+// The skill categories object is the named export `a` from portfolioData.js.
+// Import it under a readable alias:
+import { a as skillCategories } from '../data/portfolioData';
 
 // skillCategories shape (from portfolioData.js):
 // {

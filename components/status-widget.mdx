@@ -1,10 +1,10 @@
 ---
-title: "StatusWidget: Live Developer Status Display"
+title: "StatusWidget: Live Developer Status Display Widget"
 sidebarTitle: "StatusWidget"
 description: "StatusWidget reads the status fields from portfolioData and renders a compact \"what I'm doing now\" panel showing building, reading, and debugging entries."
 ---
 
-`StatusWidget` is a zero-prop component that renders the developer's current status from `portfolioData.devInfo.status`. It presents three named status lines — what is being **built**, **read**, and **debugged** right now — in a compact terminal-style panel labeled `// NOW_PLAYING.exe`. Each line is prefixed by a small Lucide icon and a colored keyword, giving the block a scannable, status-screen feel without any external data fetching. All values come from a static object in `data/portfolioData.js`.
+`StatusWidget` is a zero-prop component that renders the developer's current status from the `status` field of the `S` export in `portfolioData.js`. It presents three named status lines — what is being **built**, **read**, and **debugged** right now — in a compact terminal-style panel labeled `// NOW_PLAYING.exe`. Each line is prefixed by a small Lucide icon and a colored keyword, giving the block a scannable, status-screen feel without any external data fetching. All values come from a static object in `data/portfolioData.js`.
 
 ## Data Source
 

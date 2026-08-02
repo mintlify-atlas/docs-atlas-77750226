@@ -1,10 +1,10 @@
 ---
-title: "Contact Page: Guestbook Sign-In and Social Links"
+title: "Contact: Retro Guestbook and Developer Social Links"
 sidebarTitle: "Contact"
 description: "The Contact page serves as a retro guestbook where visitors can see existing entries from portfolioData.guestbook, styled after early-2000s web guestbooks."
 ---
 
-The Contact page (`/contact`) is modelled on the classic early-2000s web guestbook. It displays existing entries sourced from `portfolioData.guestbook` (`G` export) and surfaces the developer's social links from `devInfo.socials`.
+The Contact page (`/#/contact`) is modelled on the classic early-2000s web guestbook. It displays existing entries sourced from `portfolioData.guestbook` (`G` export) and surfaces the developer's social links from `devInfo.socials`.
 
 ## Guestbook entry schema
 
@@ -18,11 +18,11 @@ The Contact page (`/contact`) is modelled on the classic early-2000s web guestbo
 
 ## Sample entries
 
-| id | name | date | color |
-|---|---|---|---|
-| 1 | Recruiter_Sarah | 2026-05-20 | `text-y2k-lime` |
-| 2 | Dev_Dave | 2026-05-18 | `text-y2k-cyan` |
-| 3 | Design_Witch | 2026-05-10 | `text-y2k-magenta` |
+| id | name | color |
+|---|---|---|
+| 1 | Recruiter_Sarah | `text-y2k-lime` |
+| 2 | Dev_Dave | `text-y2k-cyan` |
+| 3 | Design_Witch | `text-y2k-magenta` |
 
 Each entry is rendered inside a `BorderedPanel`, with the `name` coloured by its `color` class and the `text` displayed as a paragraph below the date.
 

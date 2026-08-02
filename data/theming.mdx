@@ -1,14 +1,14 @@
 ---
 title: "Y2K Design Tokens: Colors, Borders, and Typography"
 sidebarTitle: "Theming"
-description: "The Y2K Webring design system uses six neon Tailwind color tokens, three chunky-border utilities, a marching-ants animation, and three font families to create the retro aesthetic."
+description: "Seven color tokens, three chunky-border utilities, a marching-ants animation, and three Google Fonts make up the Y2K Webring design system in main.css."
 ---
 
 The visual identity of Y2K Webring is encoded in Tailwind utility classes defined in `assets/main.css`. Tailwind's `@layer` system extends the default palette with Y2K-specific tokens, so every token is available anywhere you'd use a normal Tailwind color, border, or font utility. Here's what each token does and where it appears in the UI.
 
 ## Color Palette
 
-Seven custom color tokens cover the full Y2K aesthetic — neon accents on a near-black base.
+Seven custom color tokens cover the full Y2K aesthetic — neon accents on a deep-violet base and pure black background.
 
 | Token | Hex | RGB | Used For |
 |-------|-----|-----|----------|
@@ -30,7 +30,8 @@ Three custom border classes combine a solid `2px` border with an offset drop sha
 
 ```css
 .border-chunky-magenta {
-  border: 2px solid #ff00aa;
+  border-width: 2px;
+  border-color: rgb(255 0 170);
   box-shadow: 4px 4px 0px 0px rgba(255, 0, 170, 0.5);
 }
 ```
@@ -41,7 +42,8 @@ Used on primary cards, project panels, and any element that should demand attent
 
 ```css
 .border-chunky-lime {
-  border: 2px solid #aeff00;
+  border-width: 2px;
+  border-color: rgb(174 255 0);
   box-shadow: 4px 4px 0px 0px rgba(174, 255, 0, 0.5);
 }
 ```
@@ -52,7 +54,8 @@ Used on positive-action elements, CTAs, and "shipped" project indicators.
 
 ```css
 .border-chunky-cyan {
-  border: 2px solid #00e5ff;
+  border-width: 2px;
+  border-color: rgb(0 229 255);
   box-shadow: 4px 4px 0px 0px rgba(0, 229, 255, 0.5);
 }
 ```
@@ -110,7 +113,7 @@ Writing posts get a `.drop-cap` treatment on their first letter:
   font-family: VT323, monospace;
   font-size: 3rem;
   line-height: 1;
-  color: #ff00aa; /* y2k-magenta */
+  color: rgb(255 0 170); /* y2k-magenta */
 }
 ```
 
@@ -122,9 +125,9 @@ The global scrollbar is styled to match the Y2K palette using `::-webkit-scrollb
 
 ```css
 ::-webkit-scrollbar        { width: 12px; }
-::-webkit-scrollbar-track  { background-color: #14001f; border-left: 1px solid #c026d3; }
-::-webkit-scrollbar-thumb  { background-color: #ff00aa; border: 2px solid #14001f; }
-::-webkit-scrollbar-thumb:hover { background-color: #aeff00; }
+::-webkit-scrollbar-track  { background-color: rgb(20 0 31); border-left-width: 1px; border-color: rgb(192 38 211); }
+::-webkit-scrollbar-thumb  { background-color: rgb(255 0 170); border-width: 2px; border-color: rgb(20 0 31); }
+::-webkit-scrollbar-thumb:hover { background-color: rgb(174 255 0); }
 ```
 
 - **Track** — `y2k-violet` fill with a `y2k-purple` left border to frame the scrollbar channel.

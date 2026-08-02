@@ -1,10 +1,10 @@
 ---
-title: "Case Studies Page: In-Depth Project Post-Mortems"
+title: "Case Studies: Y2K Project Post-Mortems and Bug Bars"
 sidebarTitle: "Case Studies"
-description: "The Case Studies page presents detailed project breakdowns covering setup, problem statement, investigation, design and build choices, bugs encountered, results, and lessons learned."
+description: "Displays portfolioData.caseStudies post-mortems: setup, problem, bugs as health bars, design and build choices, and a measurable outcome per case study."
 ---
 
-The Case Studies page (`/case-studies`) renders structured post-mortems sourced from `portfolioData.caseStudies` (`C` export). Each study reads like a game-style debrief — complete with bug entries rendered as health-bar widgets.
+The Case Studies page (`/#/case-studies`) renders structured post-mortems sourced from `portfolioData.caseStudies` (`C` export). Each study reads like a game-style debrief — complete with bug entries rendered as health-bar widgets.
 
 ## caseStudy schema
 
@@ -43,7 +43,7 @@ Each entry in the `bugs` array renders as a named health bar. The `hp` value (0�
 
   **Build choices** — Next.js for SSR/SEO, Stripe for payments, Framer Motion for glitch-hover effects.
 
-  **Result** — 40% increase in conversion rate vs. the old platform; the site now matches the brand identity.
+  **Result** — A 40% increase in conversion rate compared to their old platform; the site now matches the brand identity.
 
   **Next time** — Use a lighter animation library for micro-interactions to reduce bundle size.
 </Accordion>

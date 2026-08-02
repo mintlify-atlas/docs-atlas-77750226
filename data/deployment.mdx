@@ -1,7 +1,7 @@
 ---
 title: "Deploy Y2K Webring to GitHub Pages, Netlify, or Vercel"
 sidebarTitle: "Deployment"
-description: "Y2K Webring is a static SPA with hash-based routing — deploy to GitHub Pages, Netlify, or Vercel with a single build command and no server configuration required."
+description: "Y2K Webring is a static SPA with hash-based routing. Deploy to GitHub Pages, Netlify, or Vercel with one build command and no server configuration needed."
 ---
 
 Y2K Webring outputs a fully static `dist/` directory when you run `npm run build`. Because the app uses **hash-based routing** (all routes are prefixed with `#`, e.g. `/#/`, `/#/about`, `/#/projects`), the browser never makes a real navigation request for sub-routes — every link is handled entirely by React Router on the client side. This means you don't need a `_redirects` file, a `vercel.json` with rewrite rules, or any server-side configuration to make deep links work.
@@ -33,15 +33,7 @@ dist/
 
 <Steps>
   <Step title="Set the base path (subdirectory deploys only)">
-    If your site will live at `https://username.github.io/y2k-webring/` (i.e. a project page, not a user/org root page), add a `base` option to `vite.config.js` so asset paths resolve correctly:
-
-    ```js
-    // vite.config.js
-    export default {
-      base: '/y2k-webring/',
-      // ... rest of your config
-    }
-    ```
+    If your site will live at `https://username.github.io/y2k-webring/` (i.e. a project page, not a user/org root page), the Vite source project's build config must have a matching `base` option set to `'/y2k-webring/'` so that all asset paths resolve correctly. In the source project this is configured before running the build — the compiled `dist/` output already embeds the correct paths when the build was performed with that setting.
 
     Skip this step if deploying to a root domain (`https://username.github.io/`).
   </Step>

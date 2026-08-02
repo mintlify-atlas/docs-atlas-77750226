@@ -1,20 +1,21 @@
 ---
 title: "AppLayout: Root Three-Column Shell for Y2K Webring"
 sidebarTitle: "AppLayout"
-description: "AppLayout is the root layout component that composes the three-column shell: persistent LeftNav, flexible main content area, and Home-only RightWebring and SparkleTrail."
+description: "AppLayout is the root layout shell that composes LeftNav, a flex-1 main content area, and the Home-only RightWebring panel with SparkleTrail."
 ---
 
 AppLayout is the single wrapper applied to every page in Y2K Webring. It establishes the three-column layout and conditionally activates Home-only decorative elements — `SparkleTrail` and `RightWebring` — while always rendering `LeftNav` and wrapping page content in `PageTransitionBar`.
 
 ## Layout Structure
 
-The outer container uses `min-h-screen max-w-7xl mx-auto flex flex-col lg:flex-row gap-6 relative` to build a responsive shell. On large screens the three columns appear side by side; on smaller screens they stack vertically.
+The outer container uses `min-h-screen p-4 md:p-8 max-w-7xl mx-auto flex flex-col lg:flex-row gap-6 relative` to build a responsive shell. On large screens the three columns appear side by side; on smaller screens they stack vertically.
 
 ```
-┌─────────────────────────────────────────────────────┐
-│ LeftNav (w-64)  │   <main> content   │ RightWebring │
-│  (persistent)   │    (flex-1)        │  (Home only) │
-└─────────────────────────────────────────────────────┘
+┌──────────────────────────────────────────────────────────────┐
+│ LeftNav (w-full lg:w-64) │  <main> content  │ RightWebring   │
+│      (persistent)        │    (flex-1)      │ (w-full lg:w-48│
+│                          │                  │  Home only)    │
+└──────────────────────────────────────────────────────────────┘
 ```
 
 ## Props
