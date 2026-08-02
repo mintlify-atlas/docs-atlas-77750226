@@ -1,0 +1,122 @@
+---
+title: "BorderedPanel: Y2K Styled Content Panel Component"
+sidebarTitle: "BorderedPanel"
+description: "BorderedPanel wraps content in a neon-bordered panel with an optional floating title label, color variants, and an optional Framer Motion entry animation."
+---
+
+`BorderedPanel` is the primary layout building block of the Y2K Webring portfolio. It wraps any content in a dark, semi-transparent container framed by a thick neon border and an offset colored box-shadow — the signature "chunky" look of the project. Use it whenever you need to visually group content on the page: skill sections, project cards, the about bio, or any widget that should feel like a glowing terminal pane.
+
+## Props
+
+<ParamField path="children" type="ReactNode" required>
+  The content to render inside the panel. Any valid JSX is accepted.
+</ParamField>
+
+<ParamField path="color" type="string" default="magenta">
+  Controls the border color and title label color. Must be one of the three
+  Y2K palette values: `"magenta"`, `"lime"`, or `"cyan"`. Resolves to the
+  `border-chunky-{color}` utility class (see [Color Variants](#color-variants)).
+</ParamField>
+
+<ParamField path="className" type="string" default='""'>
+  Additional Tailwind or custom class names merged onto the root element.
+  Useful for overriding width, margin, or grid placement from a parent layout.
+</ParamField>
+
+<ParamField path="title" type="string">
+  Optional. When provided, renders a floating `[TITLE]` label absolutely
+  positioned above the top-left corner of the panel. The label uses the
+  `font-display` (VT323) typeface, is uppercased with wide letter-spacing, and
+  is tinted to match the chosen `color`.
+</ParamField>
+
+<ParamField path="animated" type="boolean" default="false">
+  When `true`, the panel root element is swapped from a plain `<div>` to a
+  Framer Motion `motion.div` that animates in from `opacity: 0, y: 10` to
+  `opacity: 1, y: 0` over `300ms`. Set this on panels that mount on page
+  transitions or conditional renders.
+</ParamField>
+
+## Usage Examples
+
+<CodeGroup>
+
+```jsx Basic panel
+import { BorderedPanel } from '../components/y2k/BorderedPanel';
+
+export function MySection() {
+  return (
+    <BorderedPanel>
+      <p>This content sits inside a magenta-bordered panel.</p>
+    </BorderedPanel>
+  );
+}
+```
+
+```jsx Panel with title
+import { BorderedPanel } from '../components/y2k/BorderedPanel';
+
+export function AboutSection() {
+  return (
+    <BorderedPanel title="About Me" color="cyan">
+      <p>Full-stack developer weaving code into the digital ether.</p>
+    </BorderedPanel>
+  );
+}
+```
+
+```jsx Animated entry with color variant
+import { BorderedPanel } from '../components/y2k/BorderedPanel';
+
+export function SkillsSection() {
+  return (
+    <BorderedPanel
+      title="Skills"
+      color="lime"
+      animated={true}
+      className="mt-8"
+    >
+      <p>All your skill tags go here.</p>
+    </BorderedPanel>
+  );
+}
+```
+
+</CodeGroup>
+
+## Color Variants
+
+Three neon color values are supported, matching the Y2K palette defined in `tailwind.config`:
+
+| `color` value | Border color | Box-shadow tint | Hex |
+|---------------|-------------|-----------------|-----|
+| `"magenta"` (default) | `#ff00aa` | `rgba(255, 0, 170, 0.5)` | ![#ff00aa](https://placehold.co/12x12/ff00aa/ff00aa.png) |
+| `"lime"` | `#aeff00` | `rgba(174, 255, 0, 0.5)` | ![#aeff00](https://placehold.co/12x12/aeff00/aeff00.png) |
+| `"cyan"` | `#00e5ff` | `rgba(0, 229, 255, 0.5)` | ![#00e5ff](https://placehold.co/12x12/00e5ff/00e5ff.png) |
+
+When a `title` is provided the label text adopts the same color via `text-y2k-{color}`.
+
+## CSS Classes
+
+The visual frame is applied through the `border-chunky-{color}` utility classes defined in `assets/main.css`. Each variant sets:
+
+- **`border-width: 2px; border-style: solid`** — the outer frame.
+- **`box-shadow: 4px 4px 0px 0px rgba({color-rgb}, 0.5)`** — the hard, offset neon shadow that gives the panel its three-dimensional Y2K depth.
+
+The base panel classes are always applied:
+
+```css
+bg-y2k-black/80   /* near-opaque black background at 80% opacity */
+backdrop-blur-sm  /* 4px blur of content behind the panel */
+p-6               /* 1.5rem inner padding on all sides */
+relative          /* establishes a containing block for the title label */
+```
+
+The `title` label positions itself with:
+
+```css
+absolute -top-4 left-4   /* floats 1rem above the panel top edge */
+bg-y2k-black px-2        /* solid black chip to cut through the border line */
+font-display text-xl     /* VT323 monospace at 1.25rem */
+tracking-widest uppercase /* 0.1em letter-spacing, all caps */
+```

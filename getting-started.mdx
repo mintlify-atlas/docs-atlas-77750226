@@ -1,0 +1,214 @@
+---
+title: "Get Started with Y2K Webring in Minutes"
+sidebarTitle: "Quickstart"
+description: "Clone the Y2K Webring repo, install dependencies, run the dev server, and personalize your portfolio content in under five minutes."
+---
+
+This guide walks you through cloning Y2K Webring, running it locally, and making it your own. By the end you will have a fully functional neon-aesthetic developer portfolio running on your machine and ready to deploy as a static site to any hosting provider.
+
+## Prerequisites
+
+Before you begin, make sure you have the following installed:
+
+- **Node.js 18 or later** — Vite and the React 18 JSX transform require Node 18+.
+- **A package manager** — npm (bundled with Node), yarn, or pnpm.
+- **Git** — to clone the repository.
+
+## Installation
+
+<Steps>
+  <Step title="Clone the repository">
+    Clone Y2K Webring from GitHub and move into the project directory:
+
+    ```bash
+    git clone https://github.com/apursley2012/y2k-webring.git && cd y2k-webring
+    ```
+  </Step>
+
+  <Step title="Install dependencies">
+    Install the project dependencies using your preferred package manager:
+
+    <CodeGroup>
+      ```bash npm
+      npm install
+      ```
+
+      ```bash yarn
+      yarn install
+      ```
+
+      ```bash pnpm
+      pnpm install
+      ```
+    </CodeGroup>
+  </Step>
+
+  <Step title="Start the development server">
+    Launch the Vite dev server:
+
+    ```bash
+    npm run dev
+    ```
+
+    Vite will print a local URL — open [http://localhost:5173](http://localhost:5173) in your browser to see the portfolio. The server supports hot module replacement (HMR), so changes to component and data files are reflected instantly without a full reload.
+  </Step>
+
+  <Step title="Build for production">
+    When you are ready to publish, compile an optimized static bundle:
+
+    ```bash
+    npm run build
+    ```
+
+    Vite writes the output to the `dist/` directory. The build includes tree-shaken JS modules, the compiled `main.css`, and all pre-rendered HTML pages from `pages/`.
+  </Step>
+
+  <Step title="Preview the production build">
+    Before deploying, verify the production build locally with Vite's built-in preview server:
+
+    ```bash
+    npm run preview
+    ```
+
+    This serves the contents of `dist/` on a local port so you can confirm routing and assets behave exactly as they will in production.
+  </Step>
+</Steps>
+
+## Personalizing Your Portfolio
+
+All portfolio content is centralized in a **single file**: `data/portfolioData.js`. You do not need to touch any component code to replace the placeholder content with your own — just edit this file.
+
+The module exports six named objects:
+
+| Export | Variable | Contents |
+|---|---|---|
+| `S` | `devInfo` | Your name, tagline, bio, current status, stats, and social links |
+| `P` | `projects` | Array of project cards (name, stack, status, description, URLs) |
+| `a` | `skills` | Object of skill categories, each containing rated skill entries |
+| `W` | `writingPosts` | Array of blog/writing post entries with tags and full content |
+| `C` | `caseStudies` | Array of detailed case study objects |
+| `G` | `guestbook` | Array of guestbook entry objects |
+
+Here is the top-level structure of the file so you know exactly what to edit:
+
+```js
+// data/portfolioData.js
+
+// ── Dev info (S) ──────────────────────────────────────────────
+const devInfo = {
+  devName: "ALEX.EXE",
+  tagline: "No actual spells, just suspiciously organized files.",
+  bio: "Full-stack developer weaving code into the digital ether...",
+  status: {
+    building: "A haunted React component",
+    reading: "Documentation from 2014",
+    debugging: "Reality (and CSS grids)",
+  },
+  guestbookCount: 1337,
+  stats: {
+    location: "The Pacific Northwest (probably raining)",
+    pronouns: "they/them",
+    obsessedWith: "mechanical keyboards, obscure CSS properties, cold brew",
+    previously: "nursing student / healthcare / retail / merchandiser",
+    peeves: "off-center buttons, fake enthusiasm, inconsistent branding",
+  },
+  socials: [
+    { name: "GitHub",   url: "#", icon: "github"   },
+    { name: "LinkedIn", url: "#", icon: "linkedin" },
+    { name: "Email",    url: "#", icon: "mail"     },
+    { name: "RSS",      url: "#", icon: "rss"      },
+  ],
+};
+
+// ── Projects (P) ──────────────────────────────────────────────
+const projects = [
+  {
+    id: "proj-1",
+    name: "Grimoire.js",
+    stack: ["React", "TypeScript", "WebGL"],
+    status: "✦ shipped",
+    description: "A digital spellbook for managing code snippets...",
+    dataSource: "live",   // "live" | "mocked" | "sample"
+    demoUrl: "#",
+    sourceUrl: "#",
+    readmeUrl: "#",
+  },
+  // ...more projects
+];
+
+// ── Skills (a) ────────────────────────────────────────────────
+const skills = {
+  Languages: [
+    { name: "TypeScript", level: 5, note: "5 years of strict typing" },
+    // ...
+  ],
+  Frontend: [ /* ... */ ],
+  "Backend & Data": [ /* ... */ ],
+  Tooling: [ /* ... */ ],
+  "Design Sensibilities": [ /* ... */ ],
+};
+
+// ── Writing posts (W) ─────────────────────────────────────────
+const writingPosts = [
+  {
+    id: "post-1",
+    title: "Why I Still Use Chunky Borders in 2026",
+    date: "2026-05-13",
+    excerpt: "A defense of the 2px solid border...",
+    tags: ["Design", "Reflection"],
+    content: "Full post body as a plain string...",
+  },
+  // ...
+];
+
+// ── Case studies (C) ──────────────────────────────────────────
+const caseStudies = [
+  {
+    id: "cs-1",
+    title: "Neon_Bazaar: Reimagining E-commerce",
+    setup: "...",
+    problem: "...",
+    investigation: "...",
+    designChoices: "...",
+    buildChoices: "...",
+    bugs: [
+      { name: "Stripe Webhook Duplication", hp: 45 },
+      { name: "Framer Motion Memory Leak on Mobile", hp: 80 },
+    ],
+    result: "...",
+    nextTime: "...",
+  },
+];
+
+// ── Guestbook (G) ─────────────────────────────────────────────
+const guestbook = [
+  {
+    id: 1,
+    name: "Recruiter_Sarah",
+    date: "2026-05-20",
+    text: "Love the aesthetic!...",
+    color: "text-y2k-lime",  // "text-y2k-lime" | "text-y2k-cyan" | "text-y2k-magenta"
+  },
+  // ...
+];
+
+export { caseStudies as C, guestbook as G, projects as P, devInfo as S, writingPosts as W, skills };
+```
+
+<Tip>
+  The `icon` field in `devInfo.socials` must be one of `"github"`, `"linkedin"`, `"mail"`, or `"rss"` — these are the four icons imported from lucide-react in the `RightWebring` component.
+</Tip>
+
+## Deploying
+
+Y2K Webring uses **hash-based routing** (`HashRouter`). Every URL takes the form `https://your-domain.com/#/projects`, so the server always serves `index.html` regardless of the path — no server-side rewrite rules or `_redirects` files are needed. This makes it compatible with any static file host.
+
+After running `npm run build`, upload the contents of `dist/` to your host of choice:
+
+- **GitHub Pages** — push `dist/` to a `gh-pages` branch or configure the Pages build action to use the `dist` directory.
+- **Netlify** — drag-and-drop the `dist/` folder in the Netlify UI, or connect your repo and set the publish directory to `dist`.
+- **Vercel** — import the repo; Vercel will auto-detect Vite and set the output directory to `dist` automatically.
+
+<Note>
+  For the full `portfolioData.js` content schema — including all field types, optional properties, and the `dataSource` enum used on project cards — see [Customize Data](/data/portfolio-data).
+</Note>

@@ -1,0 +1,59 @@
+---
+title: "Writing Page: Dev Blog Archive and Post Viewer"
+sidebarTitle: "Writing"
+description: "The Writing page lists blog post excerpts from portfolioData.writingPosts with date, tags, and excerpt — clicking a post opens the full content in WritingPost view."
+---
+
+The Writing section spans two routes: the archive listing at `/writing` and the detail view at `/writing-post`. Both are sourced from `portfolioData.writingPosts` (`W` export).
+
+## Archive listing (`/writing`)
+
+Each post is rendered as a `BorderedPanel` row showing:
+
+- **Title** — links to the WritingPost detail view
+- **Date** — ISO date string (e.g. `2026-05-13`)
+- **Tags** — rendered as `PillTag` badges (e.g. `Design`, `Reflection`)
+- **Excerpt** — one-sentence teaser
+
+## WritingPost detail view (`/writing-post`)
+
+When a post is selected, the full `content` string is rendered. The first letter of the content receives a drop-cap CSS class for typographic emphasis, evoking an old editorial style.
+
+## writingPost schema
+
+| Field | Type | Description |
+|---|---|---|
+| `id` | `string` | Unique identifier (e.g. `"post-1"`) |
+| `title` | `string` | Post headline |
+| `date` | `string` | ISO date (`YYYY-MM-DD`) |
+| `excerpt` | `string` | Short teaser for the archive listing |
+| `tags` | `string[]` | Topic tags rendered as `PillTag` badges |
+| `content` | `string` | Full post body (plain text / HTML string) |
+
+## Sample posts
+
+| Title | Date | Tags |
+|---|---|---|
+| Why I Still Use Chunky Borders in 2026 | 2026-05-13 | Design, Reflection |
+| Debugging the Haunted State Hook | 2026-04-01 | Bug Report, Technical |
+| From Nursing to Node.js | 2025-11-20 | Reflection, For-General-Audience |
+
+## Adding a new post
+
+Append an entry to the `writingPosts` array in `data/portfolioData.js`:
+
+```js
+// data/portfolioData.js
+{
+  id:      "post-4",
+  title:   "My New Post Title",
+  date:    "2026-06-01",
+  excerpt: "A one-sentence hook for the archive listing.",
+  tags:    ["Technical"],
+  content: "Full post body goes here. The first letter will be styled as a drop-cap.",
+}
+```
+
+<Warning>
+  Posts are ordered as they appear in the array. Place newer entries at the top of `writingPosts` to keep the archive in reverse-chronological order.
+</Warning>

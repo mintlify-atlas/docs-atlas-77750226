@@ -1,0 +1,125 @@
+---
+title: "ChunkyButton: Y2K-Styled Interactive Button Component"
+sidebarTitle: "ChunkyButton"
+description: "ChunkyButton renders a neon-bordered, uppercase button or anchor with scale-on-hover and scale-on-tap Framer Motion interactions and three size variants."
+---
+
+`ChunkyButton` is the primary interactive element of the Y2K Webring portfolio. It renders a thick-bordered, fully-uppercase button (or anchor link) that communicates its clickability through a neon `border-chunky-{color}` frame, an inverted hover fill, and subtle Framer Motion scale animations on both hover and tap. Use it for CTAs, navigation links, form submits, and any action that should feel deliberately, defiantly Y2K.
+
+## Props
+
+<ParamField path="children" type="ReactNode" required>
+  The button label content. Any valid JSX is accepted, though plain text is
+  the most common value given the `uppercase` styling.
+</ParamField>
+
+<ParamField path="color" type="string" default="lime">
+  Sets the border color, text color at rest, and fill color on hover. Accepts
+  `"magenta"`, `"lime"`, or `"cyan"` — the same three palette values used
+  across the Y2K component suite. Resolves to `border-chunky-{color}` and
+  `text-y2k-{color}` / `hover:bg-y2k-{color}`.
+</ParamField>
+
+<ParamField path="size" type='"sm" | "md" | "lg"' default='"md"'>
+  Controls padding and font size. See the [Size Variants](#size-variants) table
+  for exact Tailwind class values.
+</ParamField>
+
+<ParamField path="as" type='"button" | "a"' default='"button"'>
+  Switches the underlying element between a `motion.button` and a `motion.a`.
+  Pass `as="a"` together with an `href` prop to render a styled anchor link
+  instead of a form button.
+</ParamField>
+
+<ParamField path="className" type="string">
+  Extra class names merged onto the element. Useful for adding `w-full` or
+  custom margin/grid placement from a parent layout.
+</ParamField>
+
+<ParamField path="...rest" type="object">
+  All additional props are spread directly onto the underlying `motion.button`
+  or `motion.a` element. This means standard attributes like `onClick`,
+  `disabled`, `href`, `target`, `aria-label`, and `type` all work as expected.
+</ParamField>
+
+## Size Variants
+
+| `size` | Tailwind classes | Typical use |
+|--------|-----------------|-------------|
+| `"sm"` | `px-3 py-1 text-sm` | Secondary actions, inline tags |
+| `"md"` (default) | `px-5 py-2 text-base` | Standard buttons and nav links |
+| `"lg"` | `px-8 py-3 text-lg font-bold` | Hero CTAs, primary page actions |
+
+## Usage Examples
+
+<CodeGroup>
+
+```jsx Default button
+import { ChunkyButton } from '../components/y2k/ChunkyButton';
+
+export function SubmitAction() {
+  return (
+    <ChunkyButton onClick={() => console.log('clicked')}>
+      Submit
+    </ChunkyButton>
+  );
+}
+```
+
+```jsx Link variant with href
+import { ChunkyButton } from '../components/y2k/ChunkyButton';
+
+export function ViewProjectLink() {
+  return (
+    <ChunkyButton as="a" href="https://github.com/example/repo" target="_blank">
+      View Source
+    </ChunkyButton>
+  );
+}
+```
+
+```jsx Large lime CTA
+import { ChunkyButton } from '../components/y2k/ChunkyButton';
+
+export function HeroCTA() {
+  return (
+    <ChunkyButton size="lg" color="lime">
+      Enter the Webring
+    </ChunkyButton>
+  );
+}
+```
+
+```jsx Small magenta secondary
+import { ChunkyButton } from '../components/y2k/ChunkyButton';
+
+export function SecondaryAction() {
+  return (
+    <ChunkyButton size="sm" color="magenta">
+      Learn More
+    </ChunkyButton>
+  );
+}
+```
+
+</CodeGroup>
+
+## Interaction
+
+`ChunkyButton` uses Framer Motion's `whileHover` and `whileTap` gesture props so the scale response is driven by the animation engine rather than a CSS `transform`, keeping it in sync with any parent layout animations:
+
+| Gesture | Transform |
+|---------|-----------|
+| `whileHover` | `scale: 1.02` — a gentle grow that confirms the element is interactive |
+| `whileTap` | `scale: 0.98` — a brief press-down that mimics physical button feedback |
+
+In addition to the scale animation, a CSS `transition-colors duration-200` swap inverts the color scheme on hover:
+
+- **Rest:** `bg-y2k-black` background, `text-y2k-{color}` label.
+- **Hover:** `hover:bg-y2k-{color}` fill, `hover:text-y2k-black` label — a full inversion that makes the neon color flood the button.
+
+<Note>
+  The `transition-colors` CSS transition and Framer Motion `whileHover` scale
+  run concurrently and do not conflict. The color swap is handled by CSS while
+  the scale is driven by Framer Motion.
+</Note>

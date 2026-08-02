@@ -1,0 +1,77 @@
+---
+title: "Projects Page: Portfolio Showcase with Status Badges"
+sidebarTitle: "Projects"
+description: "The Projects page lists portfolio projects from portfolioData with their tech stack, status badge (shipped, in-progress, haunted), demo and source links."
+---
+
+The Projects page (`/projects`) renders a card grid sourced from `portfolioData.projects` (`P` export). Each project gets its own `BorderedPanel` card displaying the stack, a status badge, description, and action links.
+
+## Project schema
+
+| Field | Type | Description |
+|---|---|---|
+| `id` | `string` | Unique identifier (e.g. `"proj-1"`) |
+| `name` | `string` | Display name (e.g. `"Grimoire.js"`) |
+| `stack` | `string[]` | Tech stack tags rendered as `PillTag` badges |
+| `status` | `string` | One of the three badge values below |
+| `description` | `string` | Short prose description of the project |
+| `dataSource` | `string` | `"live"`, `"mocked"`, or `"sample"` |
+| `demoUrl` | `string` | Link to live demo |
+| `sourceUrl` | `string` | Link to source repository |
+| `readmeUrl` | `string` | Link to README |
+
+## Status badges
+
+| Badge | Meaning |
+|---|---|
+| `✦ shipped` | Completed and deployed |
+| `✦ in-progress` | Actively under development |
+| `✦ haunted` | Legacy project maintained out of necessity |
+
+## `dataSource` flag
+
+The `dataSource` field signals what kind of data the project is running against — useful for distinguishing live demos from placeholders:
+
+- **`live`** — connected to real APIs or databases
+- **`mocked`** — running against mock/stub data
+- **`sample`** — using hardcoded sample content
+
+## Sample projects
+
+<CardGroup cols={3}>
+  <Card title="Grimoire.js" icon="wand-magic-sparkles">
+    Stack: React, TypeScript, WebGL · **✦ shipped** · `dataSource: live`
+    — A digital spellbook for managing code snippets with a 3D particle interface.
+  </Card>
+  <Card title="Neon_Bazaar" icon="store">
+    Stack: Next.js, Stripe, Tailwind · **✦ in-progress** · `dataSource: mocked`
+    — An e-commerce platform for digital artifacts. Currently integrating the payment gateway.
+  </Card>
+  <Card title="Legacy_System_04" icon="ghost">
+    Stack: PHP, jQuery, MySQL · **✦ haunted** · `dataSource: sample`
+    — An old client project that refuses to die. Maintained out of fear.
+  </Card>
+</CardGroup>
+
+## Adding a new project
+
+Append an object to the `projects` array in `data/portfolioData.js`:
+
+```js
+// data/portfolioData.js
+{
+  id:          "proj-4",
+  name:        "My_New_Project",
+  stack:       ["React", "Supabase"],
+  status:      "✦ in-progress",
+  description: "A brief description of what this project does.",
+  dataSource:  "live",
+  demoUrl:     "https://example.com",
+  sourceUrl:   "https://github.com/you/repo",
+  readmeUrl:   "https://github.com/you/repo#readme",
+}
+```
+
+<Tip>
+  Keep `description` to one or two sentences — the card layout truncates longer text on smaller viewports.
+</Tip>

@@ -1,0 +1,57 @@
+---
+title: "Contact Page: Guestbook Sign-In and Social Links"
+sidebarTitle: "Contact"
+description: "The Contact page serves as a retro guestbook where visitors can see existing entries from portfolioData.guestbook, styled after early-2000s web guestbooks."
+---
+
+The Contact page (`/contact`) is modelled on the classic early-2000s web guestbook. It displays existing entries sourced from `portfolioData.guestbook` (`G` export) and surfaces the developer's social links from `devInfo.socials`.
+
+## Guestbook entry schema
+
+| Field | Type | Description |
+|---|---|---|
+| `id` | `number` | Unique numeric identifier |
+| `name` | `string` | Visitor's display name (e.g. `"Recruiter_Sarah"`) |
+| `date` | `string` | ISO date of the entry (e.g. `"2026-05-20"`) |
+| `text` | `string` | The visitor's message |
+| `color` | `string` | Tailwind text-colour class applied to the entry name |
+
+## Sample entries
+
+| id | name | date | color |
+|---|---|---|---|
+| 1 | Recruiter_Sarah | 2026-05-20 | `text-y2k-lime` |
+| 2 | Dev_Dave | 2026-05-18 | `text-y2k-cyan` |
+| 3 | Design_Witch | 2026-05-10 | `text-y2k-magenta` |
+
+Each entry is rendered inside a `BorderedPanel`, with the `name` coloured by its `color` class and the `text` displayed as a paragraph below the date.
+
+## Guestbook count
+
+The `devInfo.guestbookCount` field (currently `1337`) is displayed as a retro counter badge on the page — a nod to the hit-counter widgets of early personal websites. Update this number manually in `portfolioData.devInfo` to keep it in sync if you wire up a real backend.
+
+## Static vs. live backend
+
+<Note>
+  In the default implementation, guestbook entries are managed entirely in `data/portfolioData.js`. There is no form submission or live database — entries are added by editing the `guestbook` array directly.
+</Note>
+
+To collect real submissions, replace the static array with a live data source:
+
+```js
+// Example: fetch entries from a Supabase table instead of static data
+const { data: guestbook } = await supabase
+  .from("guestbook")
+  .select("*")
+  .order("date", { ascending: false });
+```
+
+<Accordion title="Backend options">
+  - **Supabase** — Postgres-backed REST/realtime API; free tier available.
+  - **Netlify Forms** — Zero-config form handling for static sites; entries appear in the Netlify dashboard.
+  - **Airtable** — Simple spreadsheet-style database with a REST API; good for low-volume guestbooks.
+</Accordion>
+
+<Warning>
+  If you add a live submission form, include spam protection (honeypot field or CAPTCHA) — guestbooks are a popular target for bots.
+</Warning>

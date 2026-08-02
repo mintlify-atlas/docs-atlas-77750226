@@ -1,0 +1,126 @@
+---
+title: "Deploy Y2K Webring to GitHub Pages, Netlify, or Vercel"
+sidebarTitle: "Deployment"
+description: "Y2K Webring is a static SPA with hash-based routing — deploy to GitHub Pages, Netlify, or Vercel with a single build command and no server configuration required."
+---
+
+Y2K Webring outputs a fully static `dist/` directory when you run `npm run build`. Because the app uses **hash-based routing** (all routes are prefixed with `#`, e.g. `/#/`, `/#/about`, `/#/projects`), the browser never makes a real navigation request for sub-routes — every link is handled entirely by React Router on the client side. This means you don't need a `_redirects` file, a `vercel.json` with rewrite rules, or any server-side configuration to make deep links work.
+
+## Build Output
+
+Running `npm run build` (powered by Vite) produces the following `dist/` structure:
+
+```
+dist/
+├── index.html          # Entry point — contains the hash-redirect bootstrap script
+├── pages/              # Pre-rendered HTML for each route
+│   ├── Home.html
+│   ├── About.html
+│   └── ...
+└── assets/
+    ├── main.js         # Vite-compiled JavaScript bundles
+    ├── main.css        # Compiled and purged Tailwind CSS
+    └── ...             # Additional code-split chunks and assets
+```
+
+- **`index.html`** — The single entry point. It includes an inline script that checks `window.location.hash` and redirects bare URLs to `/#/` so the React app always receives a valid hash route on first load.
+- **`pages/`** — Static HTML snapshots pre-rendered for each route. These improve initial load time and allow crawlers to index page content without executing JavaScript.
+- **`assets/`** — All Vite-compiled JS bundles (including code-split chunks) and the final processed CSS file.
+
+---
+
+## Deploying to GitHub Pages
+
+<Steps>
+  <Step title="Set the base path (subdirectory deploys only)">
+    If your site will live at `https://username.github.io/y2k-webring/` (i.e. a project page, not a user/org root page), add a `base` option to `vite.config.js` so asset paths resolve correctly:
+
+    ```js
+    // vite.config.js
+    export default {
+      base: '/y2k-webring/',
+      // ... rest of your config
+    }
+    ```
+
+    Skip this step if deploying to a root domain (`https://username.github.io/`).
+  </Step>
+  <Step title="Build the project">
+    ```bash
+    npm run build
+    ```
+
+    This produces the `dist/` directory described above.
+  </Step>
+  <Step title="Deploy dist/ to the gh-pages branch">
+    Use the `gh-pages` package to publish the `dist/` folder to the `gh-pages` branch in one command:
+
+    ```bash
+    npx gh-pages -d dist
+    ```
+
+    This creates (or force-pushes to) the `gh-pages` branch with the contents of `dist/`.
+  </Step>
+  <Step title="Enable GitHub Pages in repo settings">
+    1. Go to your repository on GitHub.
+    2. Navigate to **Settings → Pages**.
+    3. Under **Branch**, select `gh-pages` and leave the folder as `/ (root)`.
+    4. Click **Save**. GitHub will publish the site and show the live URL within a minute or two.
+  </Step>
+</Steps>
+
+---
+
+## Deploying to Netlify
+
+<Steps>
+  <Step title="Connect your repository">
+    Log in to [netlify.com](https://netlify.com), click **Add new site → Import an existing project**, and authorize Netlify to access your GitHub (or GitLab / Bitbucket) account. Select the `y2k-webring` repository.
+  </Step>
+  <Step title="Set the build command">
+    In the **Build settings** screen, set:
+
+    ```
+    Build command: npm run build
+    ```
+  </Step>
+  <Step title="Set the publish directory">
+    ```
+    Publish directory: dist
+    ```
+  </Step>
+  <Step title="Deploy">
+    Click **Deploy site**. Netlify runs the build and publishes the `dist/` directory. No `_redirects` file or `netlify.toml` redirect rules are needed — hash routing handles all client-side navigation without ever making a server request for a sub-route.
+  </Step>
+</Steps>
+
+---
+
+## Deploying to Vercel
+
+<Steps>
+  <Step title="Import your repository">
+    Log in to [vercel.com](https://vercel.com), click **Add New → Project**, and import your `y2k-webring` repository from GitHub.
+  </Step>
+  <Step title="Select the Vite framework preset">
+    Vercel auto-detects Vite projects. Confirm that the **Framework Preset** is set to **Vite**. If it isn't detected automatically, select it from the dropdown.
+  </Step>
+  <Step title="Confirm the build command">
+    ```
+    Build Command: npm run build
+    ```
+  </Step>
+  <Step title="Confirm the output directory">
+    ```
+    Output Directory: dist
+    ```
+
+    Click **Deploy**. Vercel builds and publishes the project. No `vercel.json` rewrites are required.
+  </Step>
+</Steps>
+
+---
+
+<Note>
+Because Y2K Webring uses hash-based routing, every URL your visitors land on — whether `https://yoursite.com/`, `https://yoursite.com/#/about`, or `https://yoursite.com/#/projects` — always causes the browser to request `index.html` from the server. The hash fragment (`#/about`) is never sent to the server; it stays in the browser and is read by React Router after `index.html` loads. This means there are no 404 errors for sub-routes on any static host, and no server-side fallback configuration is required.
+</Note>

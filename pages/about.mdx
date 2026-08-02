@@ -1,0 +1,54 @@
+---
+title: "About Page: Developer Bio, Stats, and Status"
+sidebarTitle: "About"
+description: "The About page renders the developer's full biography, personal stats, current status, and the StatusWidget — all driven by portfolioData.devInfo fields."
+---
+
+The About page (`/about`) gives visitors a fuller picture of the developer. It is laid out inside `AppLayout` without the `SparkleTrail` or `RightWebring` decorations. Content is divided into `BorderedPanel` components that segment the biography, stats, and live status.
+
+## Rendered sections
+
+**Full biography** — `devInfo.bio` is displayed as a long-form paragraph. The sample reads: _"Full-stack developer weaving code into the digital ether. Previously a nursing student, now debugging reality."_
+
+**Tagline** — `devInfo.tagline` appears as a styled pull-quote beneath the name: _"No actual spells, just suspiciously organized files."_
+
+**Personal stats** — `devInfo.stats` fields are presented in a labelled `BorderedPanel` grid:
+
+| Field | Sample value |
+|---|---|
+| `stats.location` | `The Pacific Northwest (probably raining)` |
+| `stats.pronouns` | `they/them` |
+| `stats.obsessedWith` | `mechanical keyboards, obscure CSS properties, cold brew` |
+| `stats.previously` | `nursing student / healthcare / retail / merchandiser` |
+| `stats.peeves` | `off-center buttons, fake enthusiasm, inconsistent branding` |
+
+**StatusWidget** — The same `StatusWidget` component from the Home page also appears here, showing the three `devInfo.status` fields (`building`, `reading`, `debugging`) so the page stays up to date without extra edits.
+
+## Customising the About page
+
+All copy lives in `portfolioData.devInfo`. Open `data/portfolioData.js` and update any of the following fields:
+
+```js
+// data/portfolioData.js
+devInfo: {
+  devName:  "ALEX.EXE",
+  tagline:  "No actual spells, just suspiciously organized files.",
+  bio:      "Full-stack developer weaving code into the digital ether...",
+  status: {
+    building:  "A haunted React component",
+    reading:   "Documentation from 2014",
+    debugging: "Reality (and CSS grids)",
+  },
+  stats: {
+    location:     "The Pacific Northwest (probably raining)",
+    pronouns:     "they/them",
+    obsessedWith: "mechanical keyboards, obscure CSS properties, cold brew",
+    previously:   "nursing student / healthcare / retail / merchandiser",
+    peeves:       "off-center buttons, fake enthusiasm, inconsistent branding",
+  },
+}
+```
+
+<Note>
+  `devName` is shared across the nav and page title. Changing it here updates every location that reads from `devInfo`.
+</Note>

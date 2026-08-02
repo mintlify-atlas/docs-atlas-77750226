@@ -1,0 +1,99 @@
+{
+  "projectType": "frontend",
+  "projectName": "Y2K Webring",
+  "projectDescription": "A Y2K-aesthetic personal developer portfolio built with React, Vite, and Tailwind CSS, featuring chunky borders, neon colors, animated UI components, and a retro-web layout with left-nav, main content, and a social webring sidebar.",
+  "theme": "willow",
+  "primaryColor": "#ff00aa",
+  "lightColor": "#aeff00",
+  "darkColor": "#14001f",
+  "navigation": {
+    "tabs": [
+      {
+        "tab": "Overview",
+        "groups": [
+          {
+            "group": "Introduction",
+            "pages": ["introduction", "getting-started"]
+          },
+          {
+            "group": "Architecture",
+            "pages": ["architecture/overview", "architecture/routing", "architecture/data-layer"]
+          }
+        ]
+      },
+      {
+        "tab": "Components",
+        "groups": [
+          {
+            "group": "Y2K UI Components",
+            "pages": [
+              "components/bordered-panel",
+              "components/chunky-button",
+              "components/pill-tag",
+              "components/sparkle-trail",
+              "components/status-widget"
+            ]
+          },
+          {
+            "group": "Layout Components",
+            "pages": [
+              "components/app-layout",
+              "components/left-nav",
+              "components/right-webring",
+              "components/page-transition-bar"
+            ]
+          }
+        ]
+      },
+      {
+        "tab": "Pages & Data",
+        "groups": [
+          {
+            "group": "Site Pages",
+            "pages": [
+              "pages/home",
+              "pages/about",
+              "pages/projects",
+              "pages/skills",
+              "pages/writing",
+              "pages/case-studies",
+              "pages/contact"
+            ]
+          },
+          {
+            "group": "Data & Customization",
+            "pages": [
+              "data/portfolio-data",
+              "data/theming",
+              "data/deployment"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "keyFeatures": [
+    "Y2K / retro-web aesthetic with neon magenta, lime, and cyan color palette",
+    "Chunky-border design system with custom Tailwind utility classes",
+    "Animated Y2K UI components (SparkleTrail cursor effect, marching-ants border animation)",
+    "Three-column layout: left navigation, main content, right webring/social sidebar",
+    "React Router v6 hash-based routing for static hosting compatibility",
+    "Framer Motion page transitions and micro-interactions",
+    "Data-driven content via a single portfolioData.js file (profile, projects, skills, writing, case studies, guestbook)",
+    "Custom VT323 monospace display font and Caveat handwriting font for the Y2K typographic identity",
+    "PillTag skill badges with proficiency levels and animated tooltips",
+    "Static pre-rendered HTML pages for each route for fast initial load"
+  ],
+  "publicApiSurface": [
+    "BorderedPanel — styled panel with optional title label, color variant, and entry animation",
+    "ChunkyButton — Y2K-style button/anchor with color, size, and scale-on-hover interaction",
+    "PillTag — skill badge with proficiency level (1–5), color, and tooltip note",
+    "SparkleTrail — full-screen cursor sparkle effect rendered on the Home page",
+    "StatusWidget — displays current dev status fields (building, reading, debugging)",
+    "AppLayout — root three-column layout wrapper with optional SparkleTrail and RightWebring",
+    "LeftNav — navigation sidebar with active-route marching-ants highlight",
+    "RightWebring — social links sidebar with guestbook entry count",
+    "PageTransitionBar — animated route-transition progress indicator",
+    "portfolioData.js exports: S (devInfo), P (projects), a (skills), W (writingPosts), C (caseStudies), G (guestbook)"
+  ]
+}

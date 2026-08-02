@@ -1,0 +1,72 @@
+---
+title: "LeftNav: Persistent Y2K Navigation Sidebar"
+sidebarTitle: "LeftNav"
+description: "LeftNav renders the persistent left-column navigation for Y2K Webring, using React Router NavLink with marching-ants active state and rotating icon animations."
+---
+
+LeftNav is the persistent navigation sidebar that links all seven pages of the portfolio. It uses React Router's `NavLink` for active-state detection and Framer Motion for icon animations — spinning the active route's icon in a continuous 360° loop to reinforce the Y2K aesthetic.
+
+## Navigation Routes
+
+The sidebar is driven by a hardcoded array of route objects. All seven entries are listed below:
+
+| Path | Display Label | Icon |
+|------|--------------|------|
+| `/` | Home.exe | Sparkles |
+| `/about` | About_Me | User |
+| `/projects` | Open_Projects | FolderOpen |
+| `/skills` | Charms_&_Abilities | Zap |
+| `/writing` | Archive.log | BookOpen |
+| `/case-studies` | Case_Files | FileText |
+| `/contact` | Sign_Guestbook | MessageSquare |
+
+All icons are sourced from [lucide-react](https://lucide.dev/).
+
+## Active State Styles
+
+React Router's `NavLink` component provides the `isActive` boolean used to switch between active and inactive class sets.
+
+**Active route:**
+- Text color: `text-y2k-lime`
+- Background: `bg-y2k-violet/50`
+- Border: `marching-ants-border` CSS animation (animated dashed outline)
+
+**Inactive route:**
+- Text color: `text-y2k-lavender`
+- Hover text: `hover:text-y2k-cyan`
+- Hover background: `hover:bg-y2k-violet/30`
+
+## Icon Animation
+
+When a route is active, its icon continuously rotates 360° using Framer Motion. The animation configuration is:
+
+```js
+animate={{ rotate: 360 }}
+transition={{
+  duration: 2,
+  repeat: Infinity,
+  ease: 'linear'
+}}
+```
+
+Inactive route icons render statically with no animation applied.
+
+## Customizing Nav Items
+
+Navigation entries are defined in the internal `Pd` array inside `LeftNav.js`. To add, remove, or reorder routes, modify that array. Each entry follows this shape:
+
+```js
+{
+  path: '/about',
+  label: 'About_Me',
+  icon: UserIcon  // lucide-react component
+}
+```
+
+<Note>
+  The `label` value is rendered verbatim as the link text, so underscores and dots are intentional — they are part of the Y2K filename aesthetic (e.g. `Archive.log`, `Home.exe`).
+</Note>
+
+## No Props
+
+LeftNav takes no props. It reads the current route internally via React Router's `useLocation` hook and derives active state from `NavLink`'s built-in `isActive` callback. All data is self-contained within the component.
